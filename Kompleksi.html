@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -359,4 +360,367 @@
 
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <link rel="icon" type="image/jpeg" href="11.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Затворени комплекси | Архитектурно бюро Митеви</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        body {
+            background-color: #fcfcfc;
+            color: #1a1a1a;
+            line-height: 1.6;
+            transition: background-color 0.5s ease;
+        }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; position: fixed; width: 100%; top: 0;
+            background-color: rgba(252, 252, 252, 0.95); backdrop-filter: blur(5px);
+            z-index: 1000; border-bottom: 1px solid #eee;
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-img { height: 50px; width: auto; object-fit: contain; }
+        .logo-text { font-size: 1.1rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #1a1a1a; }
+        .logo-text span { font-weight: 300; color: #777; }
+
+        nav a { margin-left: 25px; text-decoration: none; color: #444; font-size: 0.85rem; letter-spacing: 1px; }
+        nav a:hover { color: #000; }
+
+        .page-header {
+            margin-top: 80px; padding: 55px 8% 35px;
+            background-color: #f4f4f4; border-bottom: 1px solid #eee;
+        }
+        .page-header h1 { font-size: 2.2rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+        .page-header p { font-size: 0.98rem; color: #555; font-weight: 300; max-width: 920px; line-height: 1.75; }
+
+        .building-section {
+            padding: 60px 8% 70px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .project-location {
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            padding-left: 12px;
+            border-left: 3px solid #1a1a1a;
+        }
+
+        .split-showcase {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .video-pane {
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            background: #1a1a1a;
+            min-height: 460px;
+        }
+
+        .video-pane video,
+        .video-pane img.hero-slot-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 0;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .video-pane video {
+            cursor: zoom-in;
+        }
+
+        .photos-pane {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .extra-photos-row,
+        .single-row-photos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .extra-photos-row {
+            margin-top: 16px;
+        }
+
+        .building-section img {
+            width: 100%;
+            height: 235px;
+            object-fit: cover;
+            display: block;
+            border-radius: 4px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            cursor: zoom-in;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .building-section img:hover {
+            transform: scale(1.015);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-pane img.hero-slot-img:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .bottom-nav {
+            padding: 45px 8% 60px;
+        }
+
+        .btn-back {
+            display: inline-block; padding: 12px 25px; background: #1a1a1a; color: #fff;
+            text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+            transition: background 0.3s;
+        }
+        .btn-back:hover { background-color: #333; }
+
+        footer { padding: 40px 8%; text-align: center; font-size: 0.8rem; color: #888; border-top: 1px solid #eee; background-color: #fff; }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 15, 15, 0.92);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            cursor: zoom-out;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img,
+        .lightbox video {
+            max-width: 92vw;
+            max-height: 90vh;
+            border-radius: 4px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 960px) {
+            .split-showcase {
+                grid-template-columns: 1fr;
+            }
+            .video-pane {
+                min-height: 300px;
+            }
+            .extra-photos-row,
+            .single-row-photos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .building-section img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="11.jpg" alt="Лого" class="logo-img">
+            <div class="logo-text">Архитектурно бюро <span>Митеви</span></div>
+        </a>
+        <nav>
+            <a href="index.html#categories">Направления</a>
+            <a href="index.html#contact">Контакти</a>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Затворени комплекси</h1>
+        <p>Проектиране на цялостни жилищни комплекси, изградени както от самостоятелни и редови къщи, така и от многофамилни жилищни блокове с единна архитектурна концепция. Вниманието ни е насочено към хармоничното градоустройствено разположение, сигурността и спокойната среда на обитаване. Създаваме добре организирана вътрешна улична мрежа, удобен паркинг, богато озеленяване и споделени зони за отдих. Всеки ансамбъл съчетава функционални разпределения, съвременна визия и устойчива инфраструктура, съобразена с терена и околната среда.</p>
+    </div>
+
+    <!-- ПРОЕКТ 1 -->
+    <section class="building-section" data-bg="#fcfcfc">
+        <div class="project-location">Вилно селище Greenwich Village гр. Аксаково, обл. Варна</div>
+
+        <div class="split-showcase">
+            <div class="video-pane">
+                <img src="7.jfif" class="hero-slot-img" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — редова къща на залез">
+            </div>
+
+            <div class="photos-pane">
+                <img src="58.jfif" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — въздушна панорама към Варна">
+                <img src="59.jfif" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — главен вход">
+                <img src="60.jfif" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — общ изглед на селището">
+                <img src="61.jfif" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — самостоятелна къща">
+            </div>
+        </div>
+
+        <div class="extra-photos-row">
+            <img src="4.jfif" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — еднофамилна къща 1">
+            <img src="5.jfif" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — еднофамилна къща 2">
+            <img src="6.jfif" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — група къщи">
+            <img src="3.jfif" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — модерна къща на залез">
+        </div>
+
+        <div class="extra-photos-row">
+            <img src="62.jfif" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — вечерен изглед на къща">
+            <img src="3-3.jpg" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — съществуващи къщи">
+            <img src="DSC08017.jpg" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — етап строителство">
+            <img src="2-2.jpg" alt="Вилно селище Greenwich Village гр. Аксаково, обл. Варна — сателитен изглед на комплекса">
+        </div>
+    </section>
+
+    <!-- ПРОЕКТ 2 -->
+    <section class="building-section" data-bg="#f4f1ea">
+        <div class="project-location">Ваканционен апарт. комплекс №1 Bulgarian UK Properties с. Рогачево обл. Добрич</div>
+
+        <div class="split-showcase">
+            <div class="video-pane">
+                <video autoplay muted loop playsinline controls preload="metadata">
+                    <source src="Rogachevo.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="photos-pane">
+                <img src="36.jfif" alt="Ваканционен апарт. комплекс №1 Bulgarian UK Properties с. Рогачево обл. Добрич — басейн и фасада">
+                <img src="36-1.jfif" alt="Ваканционен апарт. комплекс №1 Bulgarian UK Properties с. Рогачево обл. Добрич — вътрешен двор и стълбища">
+                <img src="36-2.jfif" alt="Ваканционен апарт. комплекс №1 Bulgarian UK Properties с. Рогачево обл. Добрич — вечерен изглед към вътрешния двор">
+                <img src="36-3.jfif" alt="Ваканционен апарт. комплекс №1 Bulgarian UK Properties с. Рогачево обл. Добрич — вечерно осветление и басейн">
+            </div>
+        </div>
+
+        <div class="extra-photos-row">
+            <img src="37.jfif" alt="Ваканционен апарт. комплекс №1 Bulgarian UK Properties с. Рогачево обл. Добрич — дневен изглед на сградата">
+            <img src="38.jfif" alt="Ваканционен апарт. комплекс №1 Bulgarian UK Properties с. Рогачево обл. Добрич — вечерен изглед на сградата">
+            <img src="39.jfif" alt="Ваканционен апарт. комплекс №1 Bulgarian UK Properties с. Рогачево обл. Добрич — нощен въздушен изглед">
+            <img src="37-1.jfif" alt="Ваканционен апарт. комплекс №1 Bulgarian UK Properties с. Рогачево обл. Добрич — вечерен изглед с мостче и басейн">
+        </div>
+    </section>
+
+    <!-- ПРОЕКТ 3 -->
+    <section class="building-section" data-bg="#eef2f5">
+        <div class="project-location">Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич</div>
+
+        <div class="split-showcase">
+            <div class="video-pane">
+                <img src="45.jfif" class="hero-slot-img" alt="Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич — панорамен изглед на залез">
+            </div>
+
+            <div class="photos-pane">
+                <img src="41.jfif" alt="Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич — нощен въздушен изглед">
+                <img src="43.jfif" alt="Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич — вечерен изглед към басейна">
+                <img src="44.jfif" alt="Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич — дневен изглед към басейна">
+                <img src="47.jfif" alt="Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич — зимен вечерен изглед">
+            </div>
+        </div>
+
+        <div class="extra-photos-row">
+            <img src="44-1.jfif" alt="Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич — изглед към гаражите и терасата">
+            <img src="44-2.jfif" alt="Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич — вечерен изглед към фасадата и басейна">
+            <img src="44-3.jfif" alt="Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич — нощен изглед към входа и стълбището">
+            <img src="46.jfif" alt="Ваканционен апарт. комплекс №2 Bulgarian UK Properties с. Рогачево обл. Добрич — фасада на залез">
+        </div>
+    </section>
+
+    <div class="bottom-nav">
+        <a href="index.html#categories" class="btn-back">&larr; Обратно към направленията</a>
+    </div>
+
+    <footer>
+        <p>&copy; Архитектурно бюро Митеви. Всички права запазени.</p>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <img src="" alt="Увеличен изглед" id="lightboxImg">
+        <video src="" controls autoplay loop id="lightboxVideo" style="display:none;"></video>
+    </div>
+
+    <script>
+        const pageVideos = document.querySelectorAll(".building-section video");
+
+        function tryPlayAllVideos() {
+            pageVideos.forEach((v) => {
+                v.muted = true;
+                v.defaultMuted = true;
+                v.play().catch(() => {});
+            });
+        }
+
+        pageVideos.forEach((v) => {
+            v.muted = true;
+            v.defaultMuted = true;
+            v.addEventListener("loadedmetadata", () => {
+                v.play().catch(() => {});
+            });
+            v.play().catch(() => {});
+        });
+
+        window.addEventListener("load", tryPlayAllVideos);
+        document.addEventListener("click", tryPlayAllVideos, { once: true });
+        document.addEventListener("scroll", tryPlayAllVideos, { once: true, passive: true });
+
+        const sections = document.querySelectorAll(".building-section");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && entry.target.dataset.bg) {
+                    document.body.style.backgroundColor = entry.target.dataset.bg;
+                }
+            });
+        }, { threshold: 0.35 });
+
+        sections.forEach((sec) => observer.observe(sec));
+
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const lightboxVideo = document.getElementById("lightboxVideo");
+
+        document.querySelectorAll(".building-section img").forEach((img) => {
+            img.addEventListener("click", () => {
+                lightboxVideo.pause();
+                lightboxVideo.style.display = "none";
+                lightboxImg.style.display = "block";
+                lightboxImg.src = img.src;
+                lightbox.classList.add("active");
+            });
+        });
+
+        pageVideos.forEach((vid) => {
+            vid.addEventListener("click", (e) => {
+                e.stopPropagation();
+                lightboxImg.style.display = "none";
+                lightboxVideo.style.display = "block";
+                lightboxVideo.src = vid.currentSrc || "Rogachevo.mp4";
+                lightboxVideo.muted = false;
+                lightboxVideo.play().catch(() => {});
+                lightbox.classList.add("active");
+            });
+        });
+
+        lightboxVideo.addEventListener("click", (e) => {
+            e.stopPropagation();
+        });
+
+        lightbox.addEventListener("click", () => {
+            lightbox.classList.remove("active");
+            lightboxVideo.pause();
+            lightboxVideo.currentTime = 0;
+        });
+    </script>
+
+</body>
+</html>
+>>>>>>> 0f0f449c53009f8ac5e9e069eba290a4a9c32adf
 ```
